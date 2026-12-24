@@ -12,7 +12,7 @@ python3 -m http.server 8080 --bind 127.0.0.1
 
 ## GitHub Pages
 
-[Open the live demo](https://killsteishin-sudo.github.io/-obsidian-detailing/)
+[Open the live demo](https://killsteishin-sudo.github.io/obsidian-detailing/)
 
 GitHub Pages serves the root of the main branch. The site uses relative asset paths and requires no build step or backend.
 

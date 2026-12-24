@@ -68,20 +68,6 @@ function navigation() {
       menu.focus();
     }
   });
-  let slide = 0;
-  document.querySelectorAll(".controls button").forEach((button, i) => {
-    button.onclick = () => {
-      slide = (slide + (i ? 1 : 2)) % 3;
-      const scene = $("#scene");
-      scene.src = slide ? carImage(slide) : "assets/hero0.webp";
-      scene.classList.toggle("alternate", slide !== 0);
-      $("#caption").textContent = slide ? services[slide].car : "Porsche";
-      $("#count").textContent = "0" + (slide + 1);
-      $(".track").style.setProperty("--step", slide);
-      if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
-        scene.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: 450 });
-    };
-  });
 }
 
 function treatments() {
@@ -108,7 +94,10 @@ function treatments() {
   const slider = $(".comparison input");
   const update = () => {
     $(".comparison").style.setProperty("--cut", slider.value + "%");
-    slider.setAttribute("aria-valuetext", slider.value + "% simulated haze");
+    slider.setAttribute(
+      "aria-valuetext",
+      slider.value + "% simulated road grime",
+    );
   };
   slider.oninput = update;
   update();

@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="theme-color" content="#090a0b" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Obsidian Detailing — Automotive Care & Paint Protection</title>
+    <meta
+      name="description"
+      content="Explore paint protection, ceramic coating, correction and interior care in this interactive detailing studio concept."
+    />
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="studio.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#services">Skip to services</a>
+    <header id="top">
+      <a class="brand" href="#top"
+        ><img src="mark.svg" alt="" /><span
+          >OBSIDIAN<small>DETAILING</small></span
+        ></a
+      >
+      <button
+        id="menu"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="nav"
+      >
+        Menu <i></i>
+      </button>
+      <nav id="nav">
+        <a href="#services">Services</a><a href="#results">Before & After</a
+        ><a href="#projects">Projects</a><a href="#estimate">Pricing</a
+        ><a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn outline" href="#booking"
+        >Book a session <b aria-hidden="true">↗</b></a
+      >
+    </header>
+    <main>
+      <section class="hero" aria-label="Studio showcase">
+        <img id="scene" src="assets/hero0.webp" fetchpriority="high" alt="" />
+        <div class="intro">
+          <div class="tag">Premium automotive detailing</div>
+          <h1>Precision in<br /><em>Every Detail.</em></h1>
+          <p>
+            Paint protection, correction and interior care<br />
+            for the world’s finest automobiles.
+          </p>
+          <div class="actions">
+            <a class="btn" href="#services"
+              >Explore services <b aria-hidden="true">↓</b></a
+            ><a class="link" href="#estimate"
+              >Get an estimate <b aria-hidden="true">↗</b></a
+            >
+          </div>
+        </div>
+        <div class="controls">
+          <button aria-label="Previous vehicle">←</button
+          ><button aria-label="Next vehicle">→</button>
+          <span id="count">01</span><span class="track"></span>03
+          <div id="caption" aria-live="polite">Porsche</div>
+        </div>
+      </section>
+      <section id="services">
+        <div class="tag">01 / Expertise</div>
+        <h2>Our <em>services</em></h2>
+        <div class="split">
+          <img
+            id="process"
+            loading="lazy"
+            src="assets/service0.webp"
+            alt="Applying clear protective film"
+          />
+          <div id="list"></div>
+        </div>
+      </section>
+      <section id="results">
+        <div class="tag">02 / Paint correction</div>
+        <h2>Before <em>&amp; after</em></h2>
+        <div class="comparison">
+          <img
+            src="assets/car0.webp"
+            loading="lazy"
+            alt="Glossy polished black paint"
+          />
+          <img
+            src="assets/car0.webp"
+            loading="lazy"
+            alt="Simulated haze over black paint"
+          />
+          <span>Before · Simulated</span><span>After</span
+          ><i aria-hidden="true">↔</i>
+          <input
+            type="range"
+            min="0"
+            max="100"
+            value="50"
+            aria-label="Percentage of before image visible"
+          />
+        </div>
+        <p>
+          One photograph, two views. Drag or use the arrow keys to compare
+          simulated haze with the original finish.
+        </p>
+      </section>
+      <section id="projects">
+        <div class="tag">03 / Concept gallery</div>
+        <h2>Selected <em>projects</em></h2>
+        <div id="filters" role="group" aria-label="Filter by service"></div>
+        <div class="sr-only" role="status" id="matches"></div>
+        <div id="gallery"></div>
+      </section>
+      <section id="estimate" class="split">
+        <div>
+          <div class="tag">04 / Pricing</div>
+          <h2>Price <em>estimator</em></h2>
+          <p>
+            Select your vehicle and treatments. All prices are sample estimates
+            in USD.
+          </p>
+          <div class="total">
+            <span id="total-label">Estimated total</span
+            ><output aria-labelledby="total-label" aria-live="polite"></output>
+          </div>
+        </div>
+        <div>
+          <label
+            >Vehicle type<select id="size">
+              <option value="1">Coupe</option>
+              <option value="1.1">Sedan</option>
+              <option value="1.25">SUV</option>
+            </select></label
+          >
+          <div id="choices" role="group" aria-label="Treatments"></div>
+
+          <a class="btn" href="#booking"
+            >Continue to booking <b aria-hidden="true">↓</b></a
+          >
+        </div>
+      </section>
+      <section id="booking" class="split">
+        <div>
+          <div class="tag">05 / Demo only</div>
+          <h2>Book a <em>session</em></h2>
+          <p>
+            Use sample details. This demo sends no data and makes no
+            reservation.
+          </p>
+          <div class="summary">
+            <div id="plan"></div>
+            <a class="link" href="#estimate">Edit estimate ↑</a>
+          </div>
+        </div>
+        <form autocomplete="off">
+          <label
+            >Full name<input
+              required
+              pattern=".*\S.*"
+              placeholder="Alex Parker"
+              maxlength="90"
+          /></label>
+          <label
+            >Email address<input
+              type="email"
+              required
+              placeholder="alex@example.com"
+              pattern=".+@.+\..+"
+          /></label>
+          <label
+            >Vehicle<input
+              required
+              pattern=".*\S.*"
+              id="vehicle"
+              placeholder="2024 Porsche 911"
+              maxlength="100"
+          /></label>
+          <label
+            >Preferred date<span class="date-field"
+              ><input type="date" required /><span aria-hidden="true"
+                >Select a date</span
+              ></span
+            ></label
+          >
+          <button class="btn">
+            Preview booking <b aria-hidden="true">↗</b>
+          </button>
+        </form>
+      </section>
+      <section id="faq" class="split">
+        <div>
+          <div class="tag">06 / Studio guide</div>
+          <h2>FAQs</h2>
+        </div>
+        <div>
+          <details>
+            <summary>Should I choose film or ceramic coating?</summary>
+            <p>
+              Film adds a physical barrier against road debris. Coating makes
+              the surface easier to wash. For both benefits, select film first
+              and coating on top.
+            </p>
+          </details>
+          <details>
+            <summary>Does a new car need paint correction?</summary>
+            <p>
+              Only if inspection shows defects. Transport and dealer washes can
+              leave fine swirls that become visible under direct light.
+            </p>
+          </details>
+          <details>
+            <summary>How much time should I allow?</summary>
+            <p>
+              Plan for half a day for cabin care or up to three days for a film
+              installation. Combined treatments can take longer.
+            </p>
+          </details>
+          <details>
+            <summary>Is my estimate a confirmed quote?</summary>
+            <p>
+              This is a fictional studio. The calculator uses sample prices and
+              vehicle sizes. You can preview a booking without making a
+              reservation or payment.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer>
+      © Obsidian Detailing · Independent concept<a href="#top">Back to top ↑</a>
+    </footer>
+    <dialog aria-labelledby="title">
+      <button aria-label="Close">×</button><img alt="" />
+      <h2 id="title"></h2>
+      <p></p>
+    </dialog>
+  </body>
+</html>

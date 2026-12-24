@@ -1,0 +1,1165 @@
+@font-face {
+  font-family: Manrope;
+  src: url(assets/manrope-latin-wght-normal.woff2);
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  --pad: 6vw;
+  --line: #323337;
+  --soft: #b6b9bf;
+  scroll-behavior: smooth;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #090a0b;
+  color: #f6f7f9;
+  font:
+    500 16px/1.55 Manrope,
+    Arial,
+    sans-serif;
+}
+a,
+button {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    color 0.25s,
+    background 0.25s,
+    border-color 0.25s;
+}
+button,
+input,
+select {
+  font: inherit;
+}
+button {
+  background: none;
+  border: none;
+  padding: 0;
+}
+:focus-visible {
+  outline: 3px solid #a9d9ff;
+  outline-offset: 4px;
+}
+.skip {
+  position: absolute;
+  top: -100px;
+  z-index: 10;
+  background: black;
+}
+.skip:focus {
+  top: 0;
+}
+header,
+nav,
+.brand,
+.actions,
+.controls,
+footer,
+.total,
+summary,
+#choices label,
+.tag,
+#filters {
+  display: flex;
+  align-items: center;
+}
+header,
+footer {
+  justify-content: space-between;
+  padding: 0 var(--pad);
+  height: 104px;
+}
+header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 3;
+  border-bottom: 1px solid #ffffff25;
+}
+.brand {
+  gap: 12px;
+  font-size: 19px;
+  letter-spacing: 0.19em;
+  line-height: 1.2;
+  font-weight: 800;
+}
+.brand img {
+  width: 43px;
+}
+.brand small {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 0.59em;
+  font-weight: 600;
+  margin-top: 5px;
+}
+nav {
+  gap: 3vw;
+  font-size: 14px;
+}
+nav a:hover,
+.link:hover,
+footer a:hover {
+  color: #afb5bf;
+}
+.btn,
+.link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 23px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.btn {
+  background: #f5f6f7;
+  color: #0c0d0e;
+  padding: 0 26px;
+  min-height: 56px;
+  border-radius: 3px;
+}
+.btn:hover {
+  background: #c9cdd2;
+}
+.outline {
+  background: #08090a40;
+  color: white;
+  border: 1px solid #ffffff87;
+  min-height: 46px;
+  padding: 0 20px;
+}
+.outline:hover,
+.controls button:hover {
+  background: white;
+  color: black;
+}
+.link {
+  gap: 12px;
+  border-bottom: 1px solid #929497;
+  padding: 6px 0;
+}
+b,
+.controls button,
+.comparison i {
+  font: 400 21px Arial;
+}
+#menu {
+  display: none;
+}
+.hero {
+  min-height: max(740px, 100svh);
+  display: flex;
+  align-items: center;
+  position: relative;
+  isolation: isolate;
+  background: #030405;
+  overflow: hidden;
+  padding: 130px var(--pad) 120px;
+}
+#scene,
+.hero:after {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+
+.hero:after {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(#000a, transparent 27%, transparent 66%, #000d);
+}
+.intro {
+  margin-left: 1vw;
+}
+.tag,
+#caption,
+.controls,
+.comparison span {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.19em;
+}
+.tag {
+  gap: 16px;
+  color: #c7cbd1;
+}
+.tag:before,
+#caption:before {
+  content: "";
+  width: 42px;
+  height: 1px;
+  background: currentColor;
+}
+h1,
+h2 {
+  font-weight: 500;
+  letter-spacing: -0.065em;
+  line-height: 1.02;
+  margin: 0;
+}
+h1 {
+  font-size: clamp(80px, 7.6vw, 158px);
+  margin: 32px 0 26px;
+}
+em {
+  font-family: "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  color: #d1d3d7;
+  font-size: 1.08em;
+}
+p {
+  color: var(--soft);
+  max-width: 460px;
+  line-height: 1.75;
+}
+.intro p {
+  max-width: none;
+  font-size: clamp(16px, 1.24vw, 23px);
+  color: #d1d3d6;
+}
+.actions {
+  gap: 36px;
+  margin-top: 38px;
+}
+.controls {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  bottom: 5%;
+  gap: 12px;
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
+.controls button {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid #fff7;
+  color: white;
+}
+#count {
+  margin-left: 20px;
+  color: white;
+}
+.track {
+  width: 96px;
+  height: 1px;
+  background: #ffffff45;
+}
+.track:before {
+  content: "";
+  display: block;
+  width: 33.333%;
+  height: 2px;
+  background: white;
+  transform: translateX(calc(var(--step, 0) * 100%));
+  transition: transform 0.4s;
+}
+#caption {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  color: #eee;
+}
+section:not(.hero) {
+  padding: clamp(72px, 8vw, 160px) var(--pad);
+  border-top: 1px solid var(--line);
+}
+h2 {
+  font-size: clamp(46px, 5.1vw, 108px);
+  margin: 25px 0 50px;
+}
+.split,
+#gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6vw;
+}
+#process,
+#gallery img {
+  width: 100%;
+  aspect-ratio: 1.42;
+  object-fit: cover;
+  display: block;
+}
+details {
+  border-bottom: 1px solid var(--line);
+}
+details:first-child {
+  border-top: 1px solid var(--line);
+}
+summary {
+  list-style: none;
+  cursor: pointer;
+  gap: 22px;
+  padding: 25px 0;
+  font-size: clamp(18px, 1.7vw, 34px);
+  letter-spacing: -0.04em;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary:after {
+  content: "+";
+  margin-left: auto;
+}
+details[open] summary:after {
+  content: "−";
+}
+details p {
+  margin: 0 0 20px;
+}
+details a {
+  margin-bottom: 25px;
+}
+summary small {
+  font-size: 12px;
+  color: var(--soft);
+}
+#results,
+#booking,
+dialog {
+  background: #111214;
+}
+.comparison {
+  position: relative;
+  --cut: 50%;
+  aspect-ratio: 3.3;
+  overflow: hidden;
+}
+.comparison img,
+.comparison input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.comparison img + img {
+  clip-path: inset(0 calc(100% - var(--cut)) 0 0);
+}
+.comparison input {
+  opacity: 0;
+  margin: 0;
+  cursor: ew-resize;
+}
+.comparison:focus-within {
+  outline: 3px solid white;
+}
+.comparison span {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  background: #000b;
+  padding: 7px 12px;
+}
+.comparison span + span {
+  left: auto;
+  right: 14px;
+}
+.comparison i {
+  position: absolute;
+  left: var(--cut);
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  color: black;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+}
+.comparison i:before {
+  content: "";
+  height: 200vmax;
+  width: 2px;
+  background: white;
+  position: absolute;
+  z-index: -1;
+}
+#filters {
+  gap: 28px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+#filters button {
+  color: var(--soft);
+  padding: 10px 0;
+  border-bottom: 1px solid transparent;
+}
+#filters button:is(:hover, [aria-pressed="true"]) {
+  color: white;
+  border-color: white;
+}
+#gallery {
+  gap: 50px 2vw;
+}
+#gallery button {
+  text-align: left;
+  font-size: 24px;
+  letter-spacing: -0.035em;
+}
+#gallery .frame {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+#gallery img {
+  transition: transform 0.65s;
+  aspect-ratio: 1.55;
+}
+#gallery button:hover img {
+  transform: scale(1.04);
+}
+#gallery small {
+  display: block;
+  font-size: 15px;
+  color: var(--soft);
+  letter-spacing: 0;
+  margin-top: 6px;
+}
+#gallery b {
+  float: right;
+}
+label {
+  display: block;
+  color: #ddd;
+  font-size: 15px;
+  margin-bottom: 26px;
+}
+select,
+input:not([type="checkbox"]) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #777;
+  padding: 14px 0;
+  border-radius: 0;
+  color: white;
+  font-size: 16px;
+}
+option {
+  background: #111;
+}
+::placeholder {
+  color: #96989d;
+}
+#choices label {
+  gap: 14px;
+  cursor: pointer;
+}
+#choices span {
+  margin-left: auto;
+}
+input[type="checkbox"] {
+  margin: 0;
+  accent-color: white;
+  width: 20px;
+  height: 20px;
+}
+.total {
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding: 30px 0;
+}
+output {
+  font-size: 38px;
+  letter-spacing: -0.05em;
+}
+form .link {
+  margin: 10px 0 32px;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+footer {
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+dialog {
+  padding: 38px;
+  border: 1px solid #45464a;
+  width: min(92%, 850px);
+  color: white;
+}
+dialog::backdrop {
+  background: #000c;
+}
+dialog button {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44px;
+  height: 44px;
+  background: #111;
+  font-size: 24px;
+}
+dialog img {
+  width: 100%;
+  max-height: 60vh;
+  object-fit: contain;
+}
+dialog h2 {
+  font-size: 36px;
+  margin: 24px 0;
+}
+dialog p {
+  overflow-wrap: anywhere;
+}
+#scene {
+  width: 78%;
+  object-position: 35% center;
+  mask-image: linear-gradient(90deg, transparent, #0002 16%, black 44%);
+}
+#scene.alternate {
+  filter: saturate(0.22) brightness(0.77);
+}
+.comparison img {
+  object-position: center 25%;
+}
+.comparison img + img {
+  filter: contrast(0.49) blur(1px);
+}
+#process {
+  filter: saturate(0.38);
+}
+#gallery button:first-child img {
+  object-position: 50% 20%;
+}
+@media (max-width: 1050px) {
+  :root {
+    --pad: 5vw;
+  }
+  nav {
+    gap: 2vw;
+    font-size: 13px;
+  }
+  .brand {
+    font-size: 16px;
+  }
+  .brand small {
+    font-size: 8px;
+  }
+  .outline {
+    padding: 0 14px;
+  }
+  h1 {
+    font-size: 8vw;
+  }
+  .split {
+    gap: 4vw;
+  }
+  summary {
+    gap: 12px;
+  }
+  .actions {
+    gap: 20px;
+  }
+}
+@media (max-width: 900px) {
+  header {
+    height: 80px;
+  }
+  #menu {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    order: 3;
+    margin-left: 22px;
+    font-size: 14px;
+    height: 44px;
+  }
+  #menu i {
+    width: 23px;
+    height: 8px;
+    border-block: 1px solid;
+  }
+  nav {
+    display: none;
+    position: absolute;
+    inset: 100% 0 auto;
+    padding: 22px var(--pad);
+    background: #090a0b;
+    border-block: 1px solid var(--line);
+  }
+  nav a {
+    display: block;
+    padding: 12px 0;
+    font-size: 19px;
+  }
+  #menu[aria-expanded="true"] + nav {
+    display: block;
+  }
+  header:has([aria-expanded="true"]) {
+    background: #090a0b;
+  }
+  .outline {
+    margin-left: auto;
+  }
+  .split {
+    grid-template-columns: 1fr;
+  }
+  #scene {
+    width: 90%;
+    object-position: 38% center;
+  }
+  .intro p {
+    text-shadow: 0 1px 6px black;
+  }
+  .hero {
+    min-height: max(735px, 86svh);
+  }
+  .comparison {
+    aspect-ratio: 2;
+  }
+  #process {
+    aspect-ratio: 1.7;
+  }
+}
+@media (max-width: 700px) {
+  :root {
+    --pad: 6vw;
+  }
+  header {
+    height: 74px;
+  }
+  .brand {
+    gap: 7px;
+    font-size: 14px;
+  }
+  .brand img {
+    width: 32px;
+  }
+  .brand small {
+    font-size: 7px;
+  }
+  .outline {
+    font-size: 12px;
+    border: none;
+    padding: 0;
+    gap: 5px;
+  }
+  #menu {
+    font-size: 0;
+    gap: 0;
+    margin-left: 12px;
+    min-width: 36px;
+    justify-content: center;
+  }
+  .hero {
+    align-items: start;
+    padding: 116px var(--pad) 0;
+    min-height: max(760px, calc(340px + 109vw), 100svh);
+  }
+  #scene {
+    top: auto;
+    bottom: 56px;
+    width: 100%;
+    height: min(45%, 86vw);
+    object-position: center;
+    mask-image: linear-gradient(transparent, black 25%, black 78%, transparent);
+  }
+  .hero:after {
+    background: linear-gradient(transparent 81%, #030405 97%);
+  }
+  .intro {
+    margin: 0;
+  }
+  h1 {
+    font-size: 15vw;
+    margin: 22px 0 18px;
+  }
+  .intro p {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .tag,
+  #caption,
+  .controls,
+  .comparison span {
+    font-size: 9px;
+  }
+  .actions {
+    margin-top: 26px;
+    gap: 5vw;
+  }
+  .actions a {
+    font-size: 12px;
+    gap: 9px;
+  }
+  .actions .btn {
+    min-height: 48px;
+    padding: 0 16px;
+  }
+  .controls {
+    gap: 9px;
+    bottom: 24px;
+  }
+  .controls button {
+    width: 40px;
+    height: 40px;
+  }
+  .track {
+    width: 44px;
+  }
+  #caption:before {
+    display: none;
+  }
+  #count {
+    margin-left: 5px;
+  }
+  #gallery {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  #gallery button {
+    font-size: 21px;
+  }
+  #filters {
+    font-size: 13px;
+    gap: 4vw;
+  }
+  h2 {
+    margin: 18px 0 30px;
+  }
+  .comparison {
+    aspect-ratio: 1.14;
+  }
+  .comparison span {
+    padding: 4px 7px;
+  }
+  footer {
+    font-size: 11px;
+    gap: 20px;
+  }
+  footer a {
+    white-space: nowrap;
+  }
+  dialog {
+    padding: 20px;
+  }
+}
+@media (max-width: 360px) {
+  .actions a {
+    gap: 4px;
+  }
+  .actions .btn {
+    padding: 0 8px;
+  }
+  .brand {
+    font-size: 12px;
+  }
+  .track {
+    width: 22px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+  *,
+  *:before,
+  *:after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+@media (min-width: 901px) {
+  #scene {
+    object-position: 88% center;
+    mask-image: linear-gradient(90deg, transparent, #0001 20%, black 49%);
+  }
+  #scene.alternate {
+    object-position: 40% center;
+  }
+}
+
+@media (min-width: 450px) and (max-width: 700px) {
+  h1 {
+    font-size: 72px;
+  }
+}
+
+@media (min-width: 901px) and (max-aspect-ratio: 7/5) {
+  #scene:not(.alternate) {
+    object-position: 34% center;
+  }
+}
+@media (min-width: 701px) {
+  #scene.alternate {
+    width: 69%;
+    mask-image: linear-gradient(90deg, transparent, #0002 15%, black 43%);
+  }
+}
+@media (max-width: 700px) {
+  #caption {
+    letter-spacing: 0.1em;
+  }
+}
+@media (max-width: 360px) {
+  #caption {
+    max-width: 90px;
+    text-align: right;
+  }
+}
+#gallery button:focus-visible img {
+  transform: scale(1.025);
+}
+@media (prefers-reduced-motion: reduce) {
+  #gallery button:is(:hover, :focus-visible) img {
+    transform: none;
+  }
+}
+
+/* Match the exposure and framing of the four photographic studies. */
+#gallery img {
+  filter: grayscale(0.9) brightness(var(--light, 1))
+    contrast(var(--contrast, 1));
+}
+#gallery button:first-child {
+  --light: 0.9;
+}
+#gallery button:nth-child(2) {
+  --light: 1.55;
+  --contrast: 0.94;
+}
+#gallery button:nth-child(3) {
+  --light: 0.84;
+  --contrast: 1.09;
+}
+#gallery button:nth-child(4) {
+  --light: 0.8;
+}
+#gallery button:nth-child(4) img {
+  object-position: 50% 44%;
+}
+#gallery .frame:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #090e1650, transparent 40%, #05070a30);
+  pointer-events: none;
+}
+#gallery button:nth-child(3) .frame:after {
+  background: linear-gradient(180deg, #05070aba, transparent 55%, #05070a40);
+}
+#gallery button:nth-child(2) img {
+  scale: 1.13;
+}
+#filters button {
+  min-height: 44px;
+}
+#choices label {
+  min-height: 48px;
+  margin: 0;
+  border-bottom: 1px solid var(--line);
+  transition: color 0.2s;
+}
+#choices label:has(:checked) {
+  color: white;
+}
+#choices span,
+output,
+#plan {
+  font-variant-numeric: tabular-nums;
+}
+#choices input {
+  flex-shrink: 0;
+}
+#plan {
+  font-size: 22px;
+  letter-spacing: -0.035em;
+}
+#plan span {
+  display: block;
+  color: var(--soft);
+  font-size: 15px;
+  letter-spacing: 0;
+  margin-top: 7px;
+}
+.summary,
+.total {
+  margin-top: 32px;
+  max-width: 460px;
+  padding: 22px 0 0;
+  border-top: 1px solid var(--line);
+}
+.summary a {
+  margin-top: 10px;
+}
+#booking .btn,
+#estimate .btn {
+  margin-top: 26px;
+  width: 100%;
+  justify-content: space-between;
+}
+#booking label:last-of-type {
+  margin-bottom: 0;
+}
+#estimate h2,
+#booking h2 {
+  margin-bottom: 24px;
+}
+#estimate,
+#booking {
+  align-items: start;
+  scroll-margin-top: 0;
+}
+@media (min-width: 901px) {
+  #estimate,
+  #booking {
+    padding-inline: max(var(--pad), calc((100vw - 1570px) / 2));
+    gap: clamp(60px, 8vw, 160px);
+    grid-template-columns: 1fr 1.08fr;
+  }
+  #estimate h2,
+  #booking h2 {
+    font-size: clamp(46px, 5vw, 88px);
+  }
+  #estimate > div:first-child,
+  #booking > div:first-child {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+  }
+  #estimate p,
+  #booking p {
+    margin: 0 0 30px;
+  }
+  .summary,
+  .total {
+    margin-top: auto;
+  }
+  .total {
+    display: block;
+  }
+  output {
+    display: block;
+    font-size: clamp(52px, 5vw, 82px);
+    line-height: 1.2;
+    margin-top: 6px;
+  }
+  #booking form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 32px;
+    row-gap: 36px;
+    align-self: stretch;
+    align-content: space-between;
+  }
+  #booking label {
+    min-width: 0;
+    margin: 0;
+  }
+  #booking .btn {
+    grid-column: 1/-1;
+    margin: 0;
+  }
+}
+@media (max-width: 1100px) and (min-width: 901px) {
+  #booking form {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
+@media (max-width: 900px) {
+  .summary,
+  .total {
+    max-width: none;
+    margin: 18px 0 16px;
+  }
+  #estimate > div:first-child,
+  #booking > div:first-child {
+    display: contents;
+  }
+  #estimate,
+  #booking {
+    gap: 0;
+  }
+  #estimate .total {
+    order: 2;
+    padding: 12px 0;
+    border: 0;
+    margin: 0;
+  }
+  #estimate > div:last-child {
+    display: contents;
+  }
+  #estimate .btn {
+    order: 3;
+    margin-top: 10px;
+  }
+  #estimate p {
+    margin: 0 0 20px;
+  }
+  #booking p {
+    margin: 0;
+  }
+  #booking .summary {
+    margin-bottom: 28px;
+  }
+}
+@media (max-width: 360px) {
+  #filters {
+    gap: 10px;
+    font-size: 12px;
+  }
+  #choices label {
+    font-size: 14px;
+    gap: 10px;
+  }
+  .tag {
+    letter-spacing: 0.13em;
+  }
+  .intro p {
+    font-size: 13px;
+  }
+  #booking h2,
+  #estimate h2 {
+    font-size: 40px;
+  }
+  .comparison span {
+    letter-spacing: 0.1em;
+  }
+}
+.sr-only {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.comparison input {
+  touch-action: pan-y;
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn b,
+  .link b,
+  #gallery b {
+    transition: transform 0.28s ease-out;
+  }
+  @media (hover: hover) {
+    .btn:hover b,
+    .link:hover b,
+    #gallery button:hover b {
+      transform: translate(2px, -2px);
+    }
+    .actions .btn:hover b {
+      transform: translateY(3px);
+    }
+    nav a {
+      position: relative;
+    }
+    nav a:after {
+      content: "";
+      position: absolute;
+      inset: auto 0 -6px;
+      height: 1px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s;
+    }
+    nav a:hover:after {
+      transform: scaleX(1);
+    }
+  }
+  dialog[open],
+  details[open] p {
+    animation: appear 0.28s ease-out;
+  }
+  dialog[open]::backdrop {
+    animation: shade 0.24s;
+  }
+  @keyframes appear {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+  @keyframes shade {
+    from {
+      opacity: 0;
+    }
+  }
+  input,
+  select {
+    transition: border-color 0.25s;
+  }
+  input:focus,
+  select:focus {
+    border-bottom-color: white;
+  }
+}
+.date-field {
+  display: block;
+  position: relative;
+}
+.date-field > span {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: absolute;
+  inset: 0 0 1px;
+  background: #111214;
+  color: #b6b9bf;
+  font-size: 16px;
+  pointer-events: none;
+}
+.date-field > span:after {
+  content: "";
+  width: 14px;
+  height: 13px;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  background: linear-gradient(
+    transparent 3px,
+    currentColor 3px 4px,
+    transparent 4px
+  );
+}
+.date-field input:focus + span {
+  display: none;
+}
+.error:not([hidden]) {
+  display: block;
+  color: white;
+  font-size: 14px;
+  margin-top: 7px;
+}
+form input[aria-invalid="true"] {
+  border-bottom: 2px solid white;
+}
+form > div {
+  min-width: 0;
+}
+@media (max-width: 900px) {
+  form > div + div {
+    margin-top: 22px;
+  }
+}
+@media (forced-colors: active) {
+  .date-field > span {
+    display: none;
+  }
+}
